@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WMoldes | Painel de Controle</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<style>
+    /* ========== VARIÁVEIS DE CORES ========== */
+    :root {
+      --bg: #f8fafc;
+      --text: #334155;
+      --card: #ffffff;
+      --primary: #0ea5e9;
+      --primary-light: #e0f2fe;
+      --accent: #1e293b;
+      --accent-light: #f1f5f9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --error: #ef4444;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.3s ease;
+      --font-main: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ========== ESTILOS GERAIS ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      padding: 0;
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+    }
+    
+    .container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    h1, h2, h3 {
+      color: var(--accent);
+      margin: 0 0 15px 0;
+      font-weight: 600;
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      position: relative;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    h1:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* ========== LOGIN SCREEN ========== */
+    .login-container {
+      max-width: 420px;
+      width: 90%;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+      transform: translateY(0);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(14, 165, 233, 0.15);
+    }
+    
+    .login-container:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .login-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+    
+    .login-container:hover .login-icon {
+      transform: scale(1.1);
+    }
+    
+    .login-title {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    
+    .login-subtitle {
+      color: #64748b;
+      margin-bottom: 30px;
+      font-size: 1.05rem;
+    }
+    
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .input-group {
+      position: relative;
+    }
+    
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    
+    .login-input {
+      padding: 14px 14px 14px 45px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      width: 100%;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: #f8fafc;
+      font-family: inherit;
+    }
+    
+    .login-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+      background: white;
+    }
+    
+    .login-input:focus + i {
+      color: var(--primary);
+    }
+    
+    .login-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .login-btn:hover {
+      background: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .login-btn:after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .login-btn:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    
+    .error-message {
+      color: var(--error);
+      margin-top: 5px;
+      text-align: left;
+      font-size: 0.85rem;
+      display: none;
+      animation: shake 0.5s;
+    }
+
+    /* ========== BARRA SUPERIOR ========== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      background: var(--card);
+      padding: 18px 25px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .search-container {
+      position: relative;
+      flex-grow: 1;
+      max-width: 400px;
+    }
+    
+    .search-container i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+    
+    .top-bar input {
+      padding: 12px 12px 12px 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      width: 100%;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: #f8fafc;
+      font-family: inherit;
+    }
+    
+    .top-bar input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+      background: white;
+    }
+    
+    .top-bar input:focus + i {
+      color: var(--primary);
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .top-bar button {
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .top-bar button:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .top-bar button:after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .top-bar button:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    
+    .top-bar button.primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    
+    .top-bar button.criticos {
+      background: var(--error);
+      color: white;
+      border-color: var(--error);
+    }
+    
+    .top-bar button.logout {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    
+    .top-bar button.pdf {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+
+    /* ========== TABS ========== */
+    .tabs-container {
+      margin-bottom: 30px;
+      background: var(--card);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .tabs-header {
+      display: flex;
+      background: var(--accent-light);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .tab-btn {
+      padding: 16px 25px;
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .tab-btn i {
+      font-size: 1.1rem;
+      color: var(--primary);
+      transition: transform 0.3s;
+    }
+    
+    .tab-btn:hover i {
+      transform: scale(1.1);
+    }
+    
+    .tab-btn.active {
+      color: var(--primary);
+      font-weight: 600;
+      background: var(--card);
+    }
+    
+    .tab-btn.active:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+    }
+    
+    .tab-content {
+      display: none;
+      padding: 0;
+    }
+    
+    .tab-content.active {
+      display: block;
+      padding: 25px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* ========== CARTÕES DE MÁQUINAS ========== */
+    .maquinas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    
+    .maquina {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transform: translateY(0);
+    }
+    
+    .maquina:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .maquina.alerta {
+      border-left: 4px solid var(--error);
+      animation: pulse 2s infinite;
+    }
+    
+    .maquina-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .maquina-id {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .prefixo-container {
+      position: relative;
+    }
+    
+    .prefixo-select {
+      padding: 6px 30px 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      appearance: none;
+      min-width: 150px;
+      transition: var(--transition);
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230ea5e9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 14px;
+    }
+    
+    .prefixo-select:hover {
+      border-color: var(--primary);
+    }
+    
+    .prefixo-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15);
+    }
+    
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      transition: background 0.3s;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    
+    .linha:hover {
+      background: #f1f5f9;
+    }
+    
+    .controles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .controles button {
+      padding: 8px 14px;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 38px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .controles button:hover {
+      transform: scale(1.05);
+    }
+    
+    .controles button:active {
+      transform: scale(0.95);
+    }
+    
+    .controles button:after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .controles button:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    
+    .controles span {
+      min-width: 36px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    /* Estilos específicos para cada tipo de peça */
+    .molde-label { color: var(--accent); font-weight: 500; }
+    .blank-label { color: var(--accent); font-weight: 500; }
+    .neckring-label { color: var(--accent); font-weight: 500; }
+    
+    .molde-bg { background: var(--primary); }
+    .blank-bg { background: #0c4a6e; }
+    .neckring-bg { background: #4f46e5; }
+    
+    .reserva {
+      background: rgba(241, 245, 249, 0.6);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+    }
+    
+    .reserva-label {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* ========== TOTAIS E NOTIFICAÇÕES ========== */
+    #totais {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .total-item {
+      background: var(--card);
+      padding: 22px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      transform: translateY(0);
+    }
+    
+    .total-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .total-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #64748b;
+    }
+    
+    .total-valor {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 8px 0;
+      color: var(--accent);
+    }
+    
+    .total-sub {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    
+    .alert-message {
+      margin-top: 20px;
+      padding: 12px 15px;
+      background: #fffbeb;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      text-align: center;
+      border: 1px solid #fcd34d;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      animation: fadeIn 0.5s;
+      font-size: 0.95rem;
+      color: #92400e;
+    }
+
+    /* ========== GRÁFICOS ========== */
+    .graficos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+      gap: 25px;
+      margin-bottom: 10px;
+    }
+    
+    .grafico-card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transform: translateY(0);
+    }
+    
+    .grafico-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 300px !important;
+    }
+
+    /* ========== NOTIFICAÇÕES TOAST ========== */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--accent);
+      color: white;
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      animation: fadein 0.4s, fadeout 0.4s 2.6s;
+      z-index: 1000;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 400px;
+      font-size: 1rem;
+      border-left: 4px solid var(--primary);
+      backdrop-filter: blur(10px);
+    }
+    
+    .toast.error {
+      border-left-color: var(--error);
+    }
+    
+    .toast.warning {
+      border-left-color: var(--warning);
+    }
+    
+    .toast.info {
+      border-left-color: var(--info);
+    }
+    
+    .toast i {
+      font-size: 1.4rem;
+    }
+
+    /* ========== BACKGROUND DECORATIVO ========== */
+    .background-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      top: -100px;
+      left: -100px;
+    }
+    
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background: var(--info);
+      bottom: -50px;
+      right: -50px;
+    }
+    
+    .shape-3 {
+      width: 150px;
+      height: 150px;
+      background: var(--success);
+      top: 50%;
+      right: 10%;
+    }
+
+    /* ========== RESPONSIVIDADE ========== */
+    @media (max-width: 1200px) {
+      .graficos-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      
+      .button-group {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .maquinas-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .grafico-card {
+        padding: 20px;
+      }
+      
+      .tab-content.active {
+        padding: 20px 15px;
+      }
+      
+      .tab-btn {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+      }
+      
+      .maquina {
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      #totais {
+        grid-template-columns: 1fr;
+      }
+      
+      .graficos-container {
+        gap: 20px;
+      }
+      
+      .grafico-card {
+        padding: 20px 15px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .login-container {
+        padding: 30px 20px;
+      }
+      
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    /* ========== ANIMAÇÕES ========== */
+    @keyframes highlight {
+      0% { background-color: rgba(14, 165, 233, 0.2); }
+      100% { background-color: transparent; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeout {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+    
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(30, 30);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .highlight {
+      animation: highlight 1.5s ease;
+    }
+    
+    /* ========== CONTEÚDO PRINCIPAL ========== */
+    .main-content {
+      display: none;
+      width: 100%;
+    }
+    
+    /* ========== PRELOADER ========== */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 0.5s;
+    }
+    
+    .preloader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #f1f5f9;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+</style>
+</head>
+<body>
+<div class="background-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-spinner"></div>
+</div>
+
+<!-- Tela de Login -->
+<div class="login-container" id="loginScreen">
+  <div class="login-icon">
+    <i class="fas fa-industry"></i>
+  </div>
+  <h2 class="login-title">WMoldes | Painel de Controle</h2>
+  <p class="login-subtitle">Sistema de gerenciamento de produção</p>
+  
+  <form class="login-form" id="loginForm">
+    <div class="input-group">
+      <i class="fas fa-key"></i>
+      <input type="password" class="login-input" id="password" placeholder="Digite a senha de acesso" required>
+    </div>
+    <div class="error-message" id="errorMessage">
+      <i class="fas fa-exclamation-circle"></i> Senha incorreta. Tente novamente.
+    </div>
+    <button type="submit" class="login-btn">
+      <i class="fas fa-lock-open"></i> Acessar Sistema
+    </button>
+  </form>
+</div>
+
+<!-- Conteúdo Principal (inicialmente oculto) -->
+<div class="container main-content" id="mainContent">
+  <!-- 
+    ====================================================
+    CABEÇALHO
+    ====================================================
+  -->
+  <header>
+    <h1><i class="fas fa-industry"></i> Painel de Controle de Produção</h1>
+    <p style="text-align: center; color: #64748b; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+      Monitoramento em tempo real da produção de moldes, blanks e neck rings
+    </p>
+  </header>
+
+  <!-- 
+    ====================================================
+    BARRA DE CONTROLE SUPERIOR
+    ====================================================
+  -->
+  <div class="top-bar">
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input id="filtro" oninput="filtrar()" placeholder="Filtrar máquina (ex: A1)" type="text"/>
+    </div>
+    
+    <div class="button-group">
+      <button id="btnCriticos" onclick="alternarCriticos()">
+        <i class="fas fa-exclamation-triangle"></i> Ver Críticos
+      </button>
+      
+      <button class="primary" onclick="recarregarDados()">
+        <i class="fas fa-sync-alt"></i> Atualizar
+      </button>
+      
+      <button class="primary" onclick="atualizarPrefixos()">
+        <i class="fas fa-download"></i> Atualizar Prefixos
+      </button>
+      
+      <button class="pdf" onclick="gerarPDF()">
+        <i class="fas fa-file-pdf"></i> Gerar Relatório
+      </button>
+      
+      <button class="logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Sair
+      </button>
+    </div>
+  </div>
+
+  <!-- 
+    ====================================================
+    RESUMO DE TOTAIS
+    ====================================================
+  -->
+  <div id="totais">
+    <div class="total-item">
+      <div class="total-title"><i class="fas fa-box"></i> Total Moldes</div>
+      <div id="total-molde" class="total-valor">0</div>
+      <div class="total-sub">em todas as máquinas</div>
+    </div>
+    
+    <div class="total-item">
+      <div class="total-title"><i class="fas fa-box"></i> Total Blanks</div>
+      <div id="total-blank" class="total-valor">0</div>
+      <div class="total-sub">em todas as máquinas</div>
+    </div>
+    
+    <div class="total-item">
+      <div class="total-title"><i class="fas fa-box"></i> Total Neck Rings</div>
+      <div id="total-neckring" class="total-valor">0</div>
+      <div class="total-sub">em todas as máquinas</div>
+    </div>
+    
+    <div class="total-item">
+      <div class="total-title"><i class="fas fa-exclamation-circle"></i> Máquinas Críticas</div>
+      <div id="total-criticos" class="total-valor">0</div>
+      <div class="total-sub">estoque ≤ 3 peças</div>
+    </div>
+  </div>
+
+  <!-- 
+    ====================================================
+    SISTEMA DE ABAS
+    ====================================================
+  -->
+  <div class="tabs-container">
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="openTab('dashboard')">
+        <i class="fas fa-chart-line"></i> Dashboard
+      </button>
+      <button class="tab-btn" onclick="openTab('controle')">
+        <i class="fas fa-cogs"></i> Controle de Produção
+      </button>
+    </div>
+    
+    <div id="dashboard" class="tab-content active">
+      <!-- 
+        ====================================================
+        GRÁFICOS
+        ====================================================
+      -->
+      <section class="graficos-container">
+        <!-- Gráfico de produção atual -->
+        <div class="grafico-card">
+          <h2><i class="fas fa-chart-bar"></i> Estoque Atual por Máquina</h2>
+          <canvas id="graficoProducao"></canvas>
+        </div>
+
+        <!-- Gráfico de estoque total (máquina + reserva) -->
+        <div class="grafico-card">
+          <h2><i class="fas fa-chart-line"></i> Estoque Total (Máquina + Reserva)</h2>
+          <canvas id="graficoTotal"></canvas>
+        </div>
+      </section>
+    </div>
+    
+    <div id="controle" class="tab-content">
+      <!-- 
+        ====================================================
+        PAINEL DE MÁQUINAS
+        ====================================================
+      -->
+      <h2><i class="fas fa-cogs"></i> Controle por Máquina</h2>
+      <div id="painel" class="maquinas-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+  ====================================================
+  SCRIPTS
+  ====================================================
+-->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script>
+  // ====================================================
+  // SISTEMA DE LOGIN
+  // ====================================================
+  const CORRECT_PASSWORD = "wmoldes";
+  const loginScreen = document.getElementById('loginScreen');
+  const mainContent = document.getElementById('mainContent');
+  const loginForm = document.getElementById('loginForm');
+  const passwordInput = document.getElementById('password');
+  const errorMessage = document.getElementById('errorMessage');
+  const preloader = document.getElementById('preloader');
+  
+  // Ocultar preloader após 1.5 segundos
+  setTimeout(() => {
+    preloader.style.opacity = '0';
+    setTimeout(() => {
+      preloader.style.display = 'none';
+    }, 500);
+  }, 1500);
+  
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const password = passwordInput.value.trim();
+    
+    if (password === CORRECT_PASSWORD) {
+      // Login bem-sucedido
+      loginScreen.style.display = 'none';
+      mainContent.style.display = 'block';
+      mostrarNotificacao("Login realizado com sucesso!", "success");
+      // Carregar prefixos após login
+      carregarPrefixos();
+    } else {
+      // Senha incorreta
+      errorMessage.style.display = 'block';
+      passwordInput.classList.add('error');
+      setTimeout(() => {
+        passwordInput.classList.remove('error');
+      }, 1000);
+    }
+  });
+  
+  function logout() {
+    loginScreen.style.display = 'block';
+    mainContent.style.display = 'none';
+    passwordInput.value = '';
+    errorMessage.style.display = 'none';
+  }
+
+  // ====================================================
+  // CONFIGURAÇÃO DO FIREBASE
+  // ====================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPgWEv0f8fK25teN6K2S3VGO63s_YRcOA",
+    authDomain: "controleproducao2025-42272.firebaseapp.com",
+    databaseURL: "https://controleproducao2025-42272-default-rtdb.firebaseio.com",
+    projectId: "controleproducao2025-42272",
+    storageBucket: "controleproducao2025-42272.appspot.com",
+    messagingSenderId: "524681663678",
+    appId: "1:524681663678:web:eb4184a410f1e1893bbaef",
+    measurementId: "G-FRB64EYZKB"
+  };
+
+  // Inicializar Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  
+  // Dados das máquinas e estoque mínimo
+  let dadosMaquinas = {};
+  let prefixos = [];
+  const estoqueMinimo = 3;
+  
+  // Controle para mostrar apenas máquinas críticas
+  let mostrarCriticos = false;
+
+  // ====================================================
+  // CARREGAMENTO DE PREFIXOS
+  // ====================================================
+  async function carregarPrefixos() {
+    const url = 'https://raw.githubusercontent.com/Leandroxx10/painel-producao/main/dados-prefixos.json';
+    
+    try {
+      // Verificar se há cache válido
+      const cache = localStorage.getItem('prefixosCache');
+      const cacheTime = localStorage.getItem('prefixosCacheTime');
+      const now = new Date().getTime();
+      
+      // Usar cache se for recente (menos de 1 hora)
+      if (cache && cacheTime && now - cacheTime < 3600000) {
+        prefixos = JSON.parse(cache);
+        return true;
+      }
+      
+      // Buscar do GitHub
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Erro ao carregar prefixos');
+      
+      prefixos = await response.json();
+      
+      // Salvar no localStorage
+      localStorage.setItem('prefixosCache', JSON.stringify(prefixos));
+      localStorage.setItem('prefixosCacheTime', now.toString());
+      
+      mostrarNotificacao("Prefixos atualizados com sucesso!", "success");
+      return true;
+    } catch (error) {
+      console.error("Erro ao carregar prefixos:", error);
+      
+      // Tentar usar cache mesmo com erro
+      const cache = localStorage.getItem('prefixosCache');
+      if (cache) {
+        prefixos = JSON.parse(cache);
+        mostrarNotificacao("Prefixos carregados do cache", "info");
+        return true;
+      } else {
+        prefixos = [{id: 'default', nome: 'Nenhum prefixo carregado'}];
+        mostrarNotificacao("Erro ao carregar prefixos. Usando padrão.", "error");
+        return false;
+      }
+    }
+  }
+  
+  function atualizarPrefixos() {
+    // Limpar cache e recarregar
+    localStorage.removeItem('prefixosCache');
+    localStorage.removeItem('prefixosCacheTime');
+    carregarPrefixos();
+    mostrarNotificacao("Atualizando lista de prefixos...", "info");
+  }
+
+  // ====================================================
+  // FUNÇÃO PARA TROCAR DE ABA
+  // ====================================================
+  function openTab(tabId) {
+    // Esconder todas as abas
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabContents.forEach(tab => tab.classList.remove('active'));
+    
+    // Remover classe ativa de todos os botões
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(btn => btn.classList.remove('active'));
+    
+    // Mostrar aba selecionada
+    document.getElementById(tabId).classList.add('active');
+    
+    // Ativar botão da aba selecionada
+    event.currentTarget.classList.add('active');
+    
+    // Atualizar gráficos se necessário
+    if (tabId === 'dashboard' && Object.keys(dadosMaquinas).length > 0) {
+      atualizarGrafico(dadosMaquinas);
+      atualizarGraficoTotal(dadosMaquinas);
+    }
+  }
+
+  // ====================================================
+  // FUNÇÃO: CRIAR PAINEL DE MÁQUINAS
+  // ====================================================
+  function criarPainel(maquinas) {
+    dadosMaquinas = maquinas;
+    const filtro = document.getElementById("filtro").value.toLowerCase();
+    const painel = document.getElementById("painel");
+    painel.innerHTML = "";
+    
+    // Inicializar totais
+    let totalMolde = 0;
+    let totalBlank = 0;
+    let totalNeckRing = 0;
+    let totalCriticos = 0;
+
+    // Filtrar máquinas (todas ou apenas críticas)
+    let maquinasFiltradas = Object.entries(maquinas);
+    
+    if (mostrarCriticos) {
+      maquinasFiltradas = maquinasFiltradas
+        .filter(([_, m]) => 
+          (m.molde || 0) <= estoqueMinimo || 
+          (m.blank || 0) <= estoqueMinimo
+        );
+    }
+
+    // Ordenar máquinas por ID
+    maquinasFiltradas.sort((a, b) => a[0].localeCompare(b[0]));
+
+    // Criar cartão para cada máquina
+    for (let [id, m] of maquinasFiltradas) {
+      // Pular máquinas que não correspondem ao filtro
+      if (filtro && !id.toLowerCase().includes(filtro)) continue;
+      
+      // Calcular totais
+      totalMolde += m.molde || 0;
+      totalBlank += m.blank || 0;
+      totalNeckRing += m.neck_ring || 0;
+      
+      // Verificar se a máquina está em estado crítico (apenas para Molde e Blank)
+      const alerta = 
+        (m.molde || 0) <= estoqueMinimo || 
+        (m.blank || 0) <= estoqueMinimo;
+      
+      if (alerta) totalCriticos++;
+      
+      // Gerar options para o select de prefixos
+      let optionsHTML = '';
+      const currentPrefixo = m.prefixo || '';
+      
+      prefixos.forEach(pref => {
+        const selected = pref.id === currentPrefixo ? 'selected' : '';
+        optionsHTML += `<option value="${pref.id}" ${selected}>${pref.nome}</option>`;
+      });
+      
+      // Criar o HTML do cartão da máquina
+      const maquinaHTML = `
+        <div class="maquina ${alerta ? 'alerta' : ''}">
+          <div class="maquina-header">
+            <div class="maquina-id"><i class="fas fa-industry"></i> Máquina ${id}</div>
+            <div class="prefixo-container">
+              <select class="prefixo-select" id="${id}-prefixo" onchange="atualizarPrefixo('${id}', this.value)">
+                ${optionsHTML}
+              </select>
+            </div>
+          </div>
+          
+          <!-- Molde -->
+          <div class="linha">
+            <span class="molde-label"><i class="fas fa-cube"></i> Molde:</span>
+            <div class="controles">
+              <button class="molde-bg" onclick="alterar('${id}', 'molde', -1)">-</button>
+              <span id="${id}-molde">${m.molde || 0}</span>
+              <button class="molde-bg" onclick="alterar('${id}', 'molde', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Molde Reserva -->
+          <div class="linha reserva">
+            <span class="molde-label reserva-label"><i class="fas fa-warehouse"></i> Reserva:</span>
+            <div class="controles">
+              <button class="molde-bg" onclick="alterar('${id}', 'molde_reserva', -1)">-</button>
+              <span id="${id}-molde_reserva">${m.molde_reserva || 0}</span>
+              <button class="molde-bg" onclick="alterar('${id}', 'molde_reserva', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Blank -->
+          <div class="linha">
+            <span class="blank-label"><i class="fas fa-cube"></i> Blank:</span>
+            <div class="controles">
+              <button class="blank-bg" onclick="alterar('${id}', 'blank', -1)">-</button>
+              <span id="${id}-blank">${m.blank || 0}</span>
+              <button class="blank-bg" onclick="alterar('${id}', 'blank', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Blank Reserva -->
+          <div class="linha reserva">
+            <span class="blank-label reserva-label"><i class="fas fa-warehouse"></i> Reserva:</span>
+            <div class="controles">
+              <button class="blank-bg" onclick="alterar('${id}', 'blank_reserva', -1)">-</button>
+              <span id="${id}-blank_reserva">${m.blank_reserva || 0}</span>
+              <button class="blank-bg" onclick="alterar('${id}', 'blank_reserva', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Neck Ring -->
+          <div class="linha">
+            <span class="neckring-label"><i class="fas fa-ring"></i> Neck Ring:</span>
+            <div class="controles">
+              <button class="neckring-bg" onclick="alterar('${id}', 'neck_ring', -1)">-</button>
+              <span id="${id}-neck_ring">${m.neck_ring || 0}</span>
+              <button class="neckring-bg" onclick="alterar('${id}', 'neck_ring', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Neck Ring Reserva -->
+          <div class="linha reserva">
+            <span class="neckring-label reserva-label"><i class="fas fa-warehouse"></i> Reserva:</span>
+            <div class="controles">
+              <button class="neckring-bg" onclick="alterar('${id}', 'neck_ring_reserva', -1)">-</button>
+              <span id="${id}-neck_ring_reserva">${m.neck_ring_reserva || 0}</span>
+              <button class="neckring-bg" onclick="alterar('${id}', 'neck_ring_reserva', 1)">+</button>
+            </div>
+          </div>
+          
+          <!-- Mensagem de alerta se necessário (apenas para Molde e Blank) -->
+          ${alerta ? `
+            <div class="alert-message">
+              <i class="fas fa-exclamation-triangle"></i> Estoque em nível crítico (≤ ${estoqueMinimo} peças)
+            </div>
+          ` : ''}
+        </div>
+      `;
+      
+      painel.innerHTML += maquinaHTML;
+    }
+
+    // Atualizar totais no painel
+    document.getElementById("total-molde").textContent = totalMolde;
+    document.getElementById("total-blank").textContent = totalBlank;
+    document.getElementById("total-neckring").textContent = totalNeckRing;
+    document.getElementById("total-criticos").textContent = totalCriticos;
+    
+    // Atualizar o botão de críticos
+    const btn = document.getElementById("btnCriticos");
+    btn.innerHTML = mostrarCriticos ? 
+      `<i class="fas fa-check-circle"></i> Exibindo Críticos (${totalCriticos})` : 
+      `<i class="fas fa-exclamation-triangle"></i> Ver Críticos`;
+      
+    if (mostrarCriticos) {
+      btn.classList.add("criticos");
+    } else {
+      btn.classList.remove("criticos");
+    }
+  }
+
+  // ====================================================
+  // FUNÇÃO: ALTERAR QUANTIDADE DE PEÇAS
+  // ====================================================
+  function alterar(maquinaId, tipo, delta) {
+    const ref = db.ref(`maquinas/${maquinaId}/${tipo}`);
+    ref.transaction(current => {
+      // Garante que o valor nunca seja negativo
+      const newValue = Math.max(0, (current || 0) + delta);
+      return newValue;
+    });
+    
+    // Feedback visual
+    const element = document.getElementById(`${maquinaId}-${tipo}`);
+    if (element) {
+      element.classList.remove("highlight");
+      void element.offsetWidth; // Trigger reflow
+      element.classList.add("highlight");
+    }
+    
+    // Notificação
+    const peca = tipo.includes("molde") ? "Molde" : 
+                tipo.includes("blank") ? "Blank" : "Neck Ring";
+    const acao = delta > 0 ? "adicionada" : "removida";
+    mostrarNotificacao(`1 ${peca} ${acao} na máquina ${maquinaId}`);
+  }
+
+  // ====================================================
+  // FUNÇÃO: ATUALIZAR PREFIXO DA MÁQUINA
+  // ====================================================
+  function atualizarPrefixo(maquinaId, prefixoId) {
+    const ref = db.ref(`maquinas/${maquinaId}/prefixo`);
+    ref.set(prefixoId);
+    
+    // Encontrar o nome do prefixo
+    const prefixoObj = prefixos.find(p => p.id === prefixoId);
+    const nomePrefixo = prefixoObj ? prefixoObj.nome : 'Desconhecido';
+    
+    mostrarNotificacao(`Prefixo atualizado para: ${nomePrefixo}`, "info");
+  }
+
+  // ====================================================
+  // FUNÇÃO: FILTRAR MÁQUINAS
+  // ====================================================
+  function filtrar() {
+    criarPainel(dadosMaquinas);
+  }
+
+  // ====================================================
+  // FUNÇÃO: ALTERNAR VISUALIZAÇÃO DE CRÍTICOS
+  // ====================================================
+  function alternarCriticos() {
+    mostrarCriticos = !mostrarCriticos;
+    criarPainel(dadosMaquinas);
+  }
+
+  // ====================================================
+  // FUNÇÃO: RECARREGAR DADOS
+  // ====================================================
+  function recarregarDados() {
+    db.ref("maquinas").once("value").then(snapshot => {
+      const dados = snapshot.val();
+      if (dados) {
+        criarPainel(dados);
+        atualizarGrafico(dados);
+        atualizarGraficoTotal(dados);
+        mostrarNotificacao("Dados atualizados com sucesso!", "info");
+      }
+    });
+  }
+
+  // ====================================================
+  // FUNÇÃO: MOSTRAR NOTIFICAÇÃO
+  // ====================================================
+  function mostrarNotificacao(msg, tipo = "success") {
+    const toast = document.createElement("div");
+    toast.className = `toast ${tipo}`;
+    
+    let icon = "fas fa-check-circle";
+    if (tipo === "error") icon = "fas fa-exclamation-circle";
+    if (tipo === "warning") icon = "fas fa-exclamation-triangle";
+    if (tipo === "info") icon = "fas fa-info-circle";
+    
+    toast.innerHTML = `<i class="${icon}"></i> ${msg}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.style.animation = "fadeout 0.4s forwards";
+      setTimeout(() => { toast.remove(); }, 400);
+    }, 3000);
+  }
+
+  // ====================================================
+  // FUNÇÃO: GERAR PDF
+  // ====================================================
+  async function gerarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'a4'
+    });
+
+    const dataAtual = new Date();
+    const dataStr = dataAtual.toLocaleDateString('pt-BR');
+    const horaStr = dataAtual.toLocaleTimeString('pt-BR');
+    const dataISO = dataAtual.toISOString().split("T")[0];
+
+    // Configurações do relatório
+    doc.setFontSize(18);
+    doc.setTextColor(30, 41, 59);
+    doc.text(`Relatório de Produção - WMoldes`, doc.internal.pageSize.width / 2, 15, { align: "center" });
+    
+    doc.setFontSize(12);
+    doc.setTextColor(100, 116, 139);
+    doc.text(`Data: ${dataStr} | Hora: ${horaStr}`, doc.internal.pageSize.width / 2, 22, { align: "center" });
+
+    // Preparar dados para a tabela
+    const body = Object.keys(dadosMaquinas).map(id => {
+      const m = dadosMaquinas[id];
+      
+      // Obter nome do prefixo
+      const prefixoObj = prefixos.find(p => p.id === (m.prefixo || ''));
+      const nomePrefixo = prefixoObj ? prefixoObj.nome : 'N/A';
+      
+      return [
+        id, 
+        nomePrefixo,
+        m.molde || 0,
+        m.molde_reserva || 0,
+        m.blank || 0,
+        m.blank_reserva || 0,
+        m.neck_ring || 0,
+        m.neck_ring_reserva || 0
+      ];
+    });
+
+    // Criar tabela no PDF
+    doc.autoTable({
+      startY: 30,
+      head: [
+        ['Máquina', 'Prefixo', 'Molde', 'Molde Reserva', 'Blank', 'Blank Reserva', 'Neck Ring', 'Neck Ring Reserva']
+      ],
+      body: body,
+      theme: 'grid',
+      headStyles: {
+        fillColor: [14, 165, 233],
+        textColor: 255,
+        fontStyle: 'bold'
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252]
+      },
+      styles: {
+        fontSize: 10,
+        cellPadding: 3,
+        valign: 'middle'
+      },
+      columnStyles: {
+        0: { cellWidth: 20 },
+        1: { cellWidth: 25 },
+        2: { cellWidth: 20 },
+        3: { cellWidth: 25 },
+        4: { cellWidth: 20 },
+        5: { cellWidth: 25 },
+        6: { cellWidth: 25 },
+        7: { cellWidth: 30 }
+      }
+    });
+
+    // Adicionar rodapé
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(10);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Página ${i} de ${pageCount}`, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 10);
+      doc.text(`© WMoldes ${new Date().getFullYear()}`, 20, doc.internal.pageSize.height - 10);
+    }
+
+    // Salvar o PDF
+    const nomeArquivo = `relatorio_producao_${dataISO}.pdf`;
+    doc.save(nomeArquivo);
+    
+    // Notificar o usuário
+    mostrarNotificacao(`PDF gerado: ${nomeArquivo}`, "info");
+  }
+
+  // ====================================================
+  // FUNÇÃO: ATUALIZAR GRÁFICO DE PRODUÇÃO
+  // ====================================================
+  function atualizarGrafico(dados) {
+    const ctx = document.getElementById("graficoProducao").getContext("2d");
+    const maquinas = Object.keys(dados);
+    const moldes = maquinas.map(id => dados[id].molde || 0);
+    const blanks = maquinas.map(id => dados[id].blank || 0);
+    const neckrings = maquinas.map(id => dados[id].neck_ring || 0);
+
+    // Destruir gráfico anterior se existir
+    if (window.__graficoProducao) {
+      window.__graficoProducao.destroy();
+    }
+
+    // Criar novo gráfico
+    window.__graficoProducao = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: maquinas,
+        datasets: [
+          {
+            label: "Molde",
+            data: moldes,
+            backgroundColor: "rgba(14, 165, 233, 0.8)",
+            borderColor: "rgba(14, 165, 233, 1)",
+            borderWidth: 1
+          },
+          {
+            label: "Blank",
+            data: blanks,
+            backgroundColor: "rgba(12, 74, 110, 0.8)",
+            borderColor: "rgba(12, 74, 110, 1)",
+            borderWidth: 1
+          },
+          {
+            label: "Neck Ring",
+            data: neckrings,
+            backgroundColor: "rgba(79, 70, 229, 0.8)",
+            borderColor: "rgba(79, 70, 229, 1)",
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: "top",
+            labels: {
+              font: {
+                size: 14
+              }
+            }
+          },
+          title: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+            titleFont: {
+              size: 14
+            },
+            bodyFont: {
+              size: 13
+            },
+            padding: 10
+          },
+          datalabels: {
+            display: false
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              font: {
+                size: 12
+              }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              font: {
+                size: 12
+              }
+            },
+            title: {
+              display: true,
+              text: 'Quantidade',
+              font: {
+                size: 13,
+                weight: 'bold'
+              }
+            }
+          }
+        },
+        animation: {
+          duration: 800,
+          easing: 'easeOutQuart'
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  }
+
+  // ====================================================
+  // FUNÇÃO: ATUALIZAR GRÁFICO DE ESTOQUE TOTAL
+  // ====================================================
+  function atualizarGraficoTotal(dados) {
+    const ctx = document.getElementById("graficoTotal").getContext("2d");
+    const maquinas = Object.keys(dados);
+    
+    // Calcular totais (máquina + reserva)
+    const moldesTotal = maquinas.map(id => 
+      (dados[id].molde || 0) + (dados[id].molde_reserva || 0)
+    );
+    
+    const blanksTotal = maquinas.map(id => 
+      (dados[id].blank || 0) + (dados[id].blank_reserva || 0)
+    );
+    
+    const neckringsTotal = maquinas.map(id => 
+      (dados[id].neck_ring || 0) + (dados[id].neck_ring_reserva || 0)
+    );
+
+    // Destruir gráfico anterior se existir
+    if (window.__graficoTotal) {
+      window.__graficoTotal.destroy();
+    }
+
+    // Criar novo gráfico
+    window.__graficoTotal = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: maquinas,
+        datasets: [
+          {
+            label: "Molde Total",
+            data: moldesTotal,
+            backgroundColor: "rgba(14, 165, 233, 0.6)",
+            borderColor: "rgba(14, 165, 233, 1)",
+            borderWidth: 1
+          },
+          {
+            label: "Blank Total",
+            data: blanksTotal,
+            backgroundColor: "rgba(12, 74, 110, 0.6)",
+            borderColor: "rgba(12, 74, 110, 1)",
+            borderWidth: 1
+          },
+          {
+            label: "Neck Ring Total",
+            data: neckringsTotal,
+            backgroundColor: "rgba(79, 70, 229, 0.6)",
+            borderColor: "rgba(79, 70, 229, 1)",
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: "top",
+            labels: {
+              font: {
+                size: 14
+              }
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+            titleFont: {
+              size: 14
+            },
+            bodyFont: {
+              size: 13
+            },
+            padding: 10
+          },
+          datalabels: {
+            display: false
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              font: {
+                size: 12
+              }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              font: {
+                size: 12
+              }
+            },
+            title: {
+              display: true,
+              text: 'Quantidade Total',
+              font: {
+                size: 13,
+                weight: 'bold'
+              }
+            }
+          }
+        },
+        animation: {
+          duration: 800,
+          easing: 'easeOutQuart'
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  }
+
+  // ====================================================
+  // INICIALIZAÇÃO E LISTENERS DO FIREBASE
+  // ====================================================
+  
+  // Listener para atualizar dados quando houver mudanças no Firebase
+  db.ref("maquinas").on("value", async snapshot => {
+    const dados = snapshot.val();
+    if (dados) {
+      // Aguardar carregamento dos prefixos se necessário
+      if (prefixos.length === 0) {
+        await carregarPrefixos();
+      }
+      
+      criarPainel(dados);
+      atualizarGrafico(dados);
+      atualizarGraficoTotal(dados);
+    } else {
+      mostrarNotificacao("Nenhum dado encontrado no banco de dados", "warning");
+    }
+  });
+
+  // Inicializar gráficos com dados vazios
+  window.addEventListener('DOMContentLoaded', () => {
+    atualizarGrafico({});
+    atualizarGraficoTotal({});
+  });
+</script>
+</body>
+</html>
